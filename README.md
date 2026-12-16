@@ -19,7 +19,7 @@ The endpoint should return JSON. This format is supported:
   "online": true,
   "serverName": "ARCH SMP",
   "edition": "Bedrock Edition",
-  "version": "1.21.4",
+  "version": "1.26.70",
   "motd": "Welcome to ARCH SMP",
   "players": {
     "online": 7,

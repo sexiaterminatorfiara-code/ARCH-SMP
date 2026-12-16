@@ -8,7 +8,7 @@ test("normalizes the documented addon response", () => {
     online: true,
     serverName: "Oakwood",
     edition: "Java",
-    version: "1.21.4",
+    version: "1.26.70",
     motd: "Welcome",
     players: { online: 2, max: 20, list: ["MapleFox", "stonebloom"] },
   });

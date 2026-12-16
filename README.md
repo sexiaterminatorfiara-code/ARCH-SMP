@@ -47,6 +47,15 @@ The `/add` command is registered alongside `/status`:
 
 Entries are saved in `data/tierlist.json` and appear on the website's Tierlist tab. The server requires the Discord interaction public key for both commands.
 
+Additional Discord commands:
+
+- `/announce channel:<channel> message:<text>` posts an announcement.
+- `/banplayer user:<Discord user> reason:<reason> gtag:<Minecraft gamertag>` bans the Discord user and optionally calls `MINECRAFT_BAN_URL`.
+- `/roster channel:<channel>` saves the roster channel.
+- `/draft start` or `/startdrafting` creates the **ARCH TEAMS DRAFTING** stage and grants every S-tier player 100 coins.
+- `/selecttier tier:<A|B|C|D|F>` chooses a player tier pool.
+- `/bid amount:<coins> gtag:<player>` lets an S-tier captain bid from their remaining balance.
+
 The bot token is only used to register the command; keep it private and do not put it in website code. The interaction endpoint validates Discord’s Ed25519 request signature.
 
 ## Configuration

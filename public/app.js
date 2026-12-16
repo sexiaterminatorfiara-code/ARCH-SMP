@@ -11,6 +11,7 @@ const tiers = [
   { tier: "B", color: "#ffd54a", players: [] },
   { tier: "C", color: "#4cff6a", players: [] },
   { tier: "D", color: "#4cc8ff", players: [] },
+  { tier: "F", color: "#9d9d9d", players: [] },
 ];
 
 function renderLogo() {

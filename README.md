@@ -60,13 +60,11 @@ The bot token is only used to register the command; keep it private and do not p
 
 ## Configuration
 
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `PORT` | No | Web server port (default `3000`) |
-| `MINECRAFT_STATUS_URL` | For live status | Addon status API URL |
-| `DISCORD_APPLICATION_ID` | To register command | Discord application ID |
-| `DISCORD_BOT_TOKEN` | To register command | Discord bot token |
-| `DISCORD_PUBLIC_KEY` | For Discord interactions | Application public key from the Developer Portal |
-| `DISCORD_INVITE_URL` | No | Optional `https://discord.gg/...` community invite link |
+- `PORT` — optional; web server port, defaults to `3000`.
+- `MINECRAFT_STATUS_URL` — addon status API URL; needed for live server status.
+- `DISCORD_APPLICATION_ID` — needed to register Discord commands.
+- `DISCORD_BOT_TOKEN` — needed to register commands; keep it secret.
+- `DISCORD_PUBLIC_KEY` — Discord application public key; needed to validate interactions.
+- `DISCORD_INVITE_URL` — optional HTTPS Discord invite shown on the website.
 
 Run focused tests with `npm test`.

@@ -122,7 +122,7 @@ function updateStatus(status) {
     ? status.players.list.slice(0, 5).join(", ")
     : status.online ? "No players online yet" : "The world is taking a breather";
   document.querySelector("#server-version").textContent = status.version || "Not specified";
-  document.querySelector("#server-edition").textContent = status.edition || "Minecraft";
+  document.querySelector("#server-edition").textContent = status.edition || "Bedrock Edition";
   document.querySelector("#updated-at").textContent = status.checkedAt
     ? `Updated ${new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date(status.checkedAt))}`
     : "";

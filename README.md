@@ -1,6 +1,6 @@
-# ARCH SMP Status Hub
+# ARCH SMP Bedrock Status Hub
 
-A lightweight website showing Minecraft server status and a Discord `/status` command that reads from the same addon API. It uses only Node.js built-ins.
+A lightweight website showing Minecraft Bedrock server status and a Discord `/status` command that reads from the same addon API. It uses only Node.js built-ins.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ The endpoint should return JSON. This format is supported:
 {
   "online": true,
   "serverName": "ARCH SMP",
-  "edition": "Java Edition",
+  "edition": "Bedrock Edition",
   "version": "1.21.4",
   "motd": "Welcome to ARCH SMP",
   "players": {

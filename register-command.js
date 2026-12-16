@@ -18,6 +18,33 @@ if (!applicationId || !botToken) {
           name: "status",
           description: "Check the Minecraft server status",
         },
+        {
+          name: "add",
+          description: "Add a player to the ARCH SMP tierlist",
+          options: [
+            {
+              name: "dc",
+              description: "Discord username",
+              type: 3,
+              required: true,
+              max_length: 100,
+            },
+            {
+              name: "gtag",
+              description: "Minecraft/Gamertag",
+              type: 3,
+              required: true,
+              max_length: 100,
+            },
+            {
+              name: "tier",
+              description: "Player tier",
+              type: 3,
+              required: true,
+              choices: ["S", "A", "B", "C", "D"].map((value) => ({ name: value, value })),
+            },
+          ],
+        },
       ]),
     },
   );

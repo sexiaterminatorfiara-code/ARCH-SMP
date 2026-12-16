@@ -80,8 +80,25 @@ function renderTeams() {
 function renderTiers() {
   const container = document.querySelector("#tier-rows");
   container.innerHTML = tiers.map((entry) =>
-    `<div class="tier"><div class="tier-label" style="background:${entry.color}">${entry.tier}</div><div class="tier-players">${entry.players.length ? entry.players.join(", ") : "No players yet"}</div></div>`
+    `<div class="tier"><div class="tier-label" style="background:${entry.color}">${entry.tier}</div><div class="tier-players" id="tier-${entry.tier.toLowerCase()}">Loading...</div></div>`
   ).join("");
+}
+
+async function loadTiers() {
+  try {
+    const response = await fetch("/api/tierlist", { cache: "no-store" });
+    if (!response.ok) throw new Error("Tierlist unavailable");
+    const tierlist = await response.json();
+    tiers.forEach((entry) => {
+      const names = (tierlist[entry.tier] ?? []).map((player) => player.gtag);
+      document.querySelector(`#tier-${entry.tier.toLowerCase()}`).textContent =
+        names.length ? names.join(", ") : "No players yet";
+    });
+  } catch {
+    tiers.forEach((entry) => {
+      document.querySelector(`#tier-${entry.tier.toLowerCase()}`).textContent = "Could not load tierlist";
+    });
+  }
 }
 
 function showPanel(name) {
@@ -167,6 +184,7 @@ function createStars() {
 renderLogo();
 renderTeams();
 renderTiers();
+loadTiers();
 createStars();
 configureDiscord();
 refreshStatus();

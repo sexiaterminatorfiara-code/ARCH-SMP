@@ -39,6 +39,14 @@ Only `online` is required. The server also accepts the common flat fields `playe
 4. Deploy this server on a public HTTPS URL, then set the application’s **Interactions Endpoint URL** to `https://your-domain.example/interactions`.
 5. Invite the application to your server with the `applications.commands` scope. No privileged gateway intents are needed.
 
+The `/add` command is registered alongside `/status`:
+
+```text
+/add dc:<Discord username> gtag:<Minecraft or Xbox gamertag> tier:<S|A|B|C|D>
+```
+
+Entries are saved in `data/tierlist.json` and appear on the website's Tierlist tab. The server requires the Discord interaction public key for both commands.
+
 The bot token is only used to register the command; keep it private and do not put it in website code. The interaction endpoint validates Discord’s Ed25519 request signature.
 
 ## Configuration

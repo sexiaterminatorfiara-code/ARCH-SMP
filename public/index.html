@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#401177">
+    <meta name="description" content="Join ARCH SMP, a Minecraft survival community.">
+    <title>ARCH SMP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="pixel-stars" aria-hidden="true"></div>
+    <main class="wrap">
+      <header class="hero">
+        <svg id="logo" class="logo-svg" viewBox="-38 -62 338 170" role="img" aria-label="ARCH"></svg>
+        <div class="tag"><span>SMP</span></div>
+        <div class="ip">Server IP: <code id="server-ip">Archsmp.playwithbao.com</code></div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Server sections">
+        <button class="tab" id="tab-teams" type="button" role="tab" aria-controls="panel-teams" data-panel="teams">Teams</button>
+        <button class="tab" id="tab-live" type="button" role="tab" aria-controls="panel-live" data-panel="live">Live</button>
+        <button class="tab" id="tab-info" type="button" role="tab" aria-controls="panel-info" data-panel="info">Info</button>
+        <button class="tab" id="tab-tierlist" type="button" role="tab" aria-controls="panel-tierlist" data-panel="tierlist">Tierlist</button>
+        <button class="tab discord-tab" id="tab-discord" type="button" role="tab" aria-controls="panel-discord" data-panel="discord">DC</button>
+      </nav>
+
+      <section class="panel" id="panel-teams" role="tabpanel" aria-labelledby="tab-teams">
+        <h2>Teams</h2>
+        <div class="grid" id="teams-grid"></div>
+        <h2>Top killers</h2>
+        <div class="box table-wrap">
+          <table>
+            <thead><tr><th>Rank</th><th>Player</th><th>Team</th><th class="numeric">Kills</th></tr></thead>
+            <tbody id="leaderboard"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden>
+        <h2 class="live-heading"><span class="live-dot" aria-hidden="true"></span>Live server</h2>
+        <div class="box server-status" aria-live="polite">
+          <div class="status-line">
+            <span class="status-light offline" id="status-light" aria-hidden="true"></span>
+            <span class="status-state" id="server-status">Checking...</span>
+          </div>
+          <p class="server-name" id="server-name">Connecting to the world</p>
+          <div class="status-stats">
+            <p><span>PLAYERS</span><strong id="player-count">—</strong><small id="player-capacity"></small></p>
+            <p><span>VERSION</span><strong id="server-version">—</strong></p>
+            <p><span>EDITION</span><strong id="server-edition">—</strong></p>
+          </div>
+          <p class="player-list" id="player-names">Player list will appear here.</p>
+          <p class="updated-line"><span id="updated-at"></span><span id="demo-label" class="demo-label" hidden>PREVIEW DATA</span></p>
+          <button class="refresh-button" id="refresh-button" type="button">↻ Refresh status</button>
+        </div>
+        <h2>Live kills</h2>
+        <div class="box"><ul class="kill-feed" id="kill-feed"><li>No kill events yet.</li></ul></div>
+      </section>
+
+      <section class="panel" id="panel-info" role="tabpanel" aria-labelledby="tab-info" hidden>
+        <h2>Info</h2>
+        <div class="box info">
+          <p>How to join ARCH SMP:</p>
+          <ol>
+            <li>Open Minecraft and go to Multiplayer.</li>
+            <li>Tap Add Server.</li>
+            <li>Enter the server IP below.</li>
+            <li>Join our Discord for news and team signups.</li>
+          </ol>
+          <p class="ip-line"><code id="server-ip-copy">Archsmp.playwithbao.com</code></p>
+          <button class="btn copy-button" id="copy-ip" type="button">Copy IP</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-tierlist" role="tabpanel" aria-labelledby="tab-tierlist" hidden>
+        <h2>Tierlist</h2>
+        <div class="box" id="tier-rows"></div>
+      </section>
+
+      <section class="panel" id="panel-discord" role="tabpanel" aria-labelledby="tab-discord" hidden>
+        <h2>Discord</h2>
+        <div class="box info">
+          <p>Join the community for updates, team signups and server news.</p>
+          <p id="discord-message">Add your Discord invite link in the server configuration.</p>
+          <a class="btn discord-button" id="discord-invite" href="#panel-discord" aria-label="Discord invite is not configured">Discord invite not set</a>
+        </div>
+      </section>
+
+      <footer>ARCH SMP <span aria-hidden="true">✦</span> BUILT ONE BLOCK AT A TIME</footer>
+    </main>
+  </body>
+</html>
